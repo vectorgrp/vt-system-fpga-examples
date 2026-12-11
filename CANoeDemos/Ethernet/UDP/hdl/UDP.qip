@@ -1,0 +1,7 @@
+set_global_assignment -name VHDL_FILE [file join $::quartus(qip_path) "../../../../Projects/Ethernet/hdl/eth_pkg.vhd"]
+set_global_assignment -name VHDL_FILE [file join $::quartus(qip_path) "../../../../Projects/Ethernet/hdl/eth_mac.vhd"]
+set_global_assignment -name VHDL_FILE [file join $::quartus(qip_path) "../../../../Projects/Ethernet/hdl/eth_ip.vhd"]
+set_global_assignment -name VHDL_FILE [file join $::quartus(qip_path) "../../../../Projects/Ethernet/hdl/eth_udp.vhd"]
+set_global_assignment -name VHDL_FILE [file join $::quartus(qip_path) "../../../../Projects/Ethernet/hdl/eth_rx_buf.vhd"]
+set_global_assignment -name VHDL_FILE [file join $::quartus(qip_path) "../../../../Projects/Ethernet/hdl/eth_tx_buf.vhd"]
+set_global_assignment -name VHDL_FILE [file join $::quartus(qip_path) "../../../../Projects/Ethernet/hdl/eth_udp_top.vhd"]

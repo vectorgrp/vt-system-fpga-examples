@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project TargetModuleType="VT5838" Workflow="1" Toolchain="0" FPGAClockFrequency="0" FPGAVariant="0" ReadBlockUpdateTimeUs="1000" ReadBlockUpdateTimeMs="1" Comment="" Version="3" EnableIBC="false" EnableIBCPlus="false" IBCMaster="">
+  <Sysvars>
+    <Sysvar Name="udp_tx" IsOutput="true" Bits="8" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="udp_tx_wr" IsOutput="true" Bits="1" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="udp_tx_send" IsOutput="true" Bits="1" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="udp_port" IsOutput="true" Bits="16" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="4660" Channel="0" TimeStamp="0" />
+    <Sysvar Name="udp_tx_level" IsOutput="false" Bits="16" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="udp_rx" IsOutput="false" Bits="8" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="udp_rx_rd" IsOutput="true" Bits="1" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="udp_rx_level" IsOutput="false" Bits="16" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="udp_tx_ena" IsOutput="true" Bits="1" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="IP_Adr_1" IsOutput="true" Bits="8" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="-64" Channel="0" TimeStamp="0" />
+    <Sysvar Name="IP_Adr_2" IsOutput="true" Bits="8" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="-88" Channel="0" TimeStamp="0" />
+    <Sysvar Name="IP_Adr_3" IsOutput="true" Bits="8" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="100" Channel="0" TimeStamp="0" />
+    <Sysvar Name="IP_Adr_4" IsOutput="true" Bits="8" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="38" Channel="0" TimeStamp="0" />
+    <Sysvar Name="udp_tx_cy_us" IsOutput="true" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="500" Channel="0" TimeStamp="0" />
+    <Sysvar Name="Dst_IP_Adr_1" IsOutput="true" Bits="8" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="0" Channel="0" TimeStamp="0" />
+    <Sysvar Name="Dst_IP_Adr_2" IsOutput="true" Bits="8" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="0" Channel="0" TimeStamp="0" />
+    <Sysvar Name="Dst_IP_Adr_3" IsOutput="true" Bits="8" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="0" Channel="0" TimeStamp="0" />
+    <Sysvar Name="Dst_IP_Adr_4" IsOutput="true" Bits="8" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="0" Channel="0" TimeStamp="0" />
+    <Sysvar Name="Dst_MAC_47_24" IsOutput="true" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="0" Channel="0" TimeStamp="0" />
+    <Sysvar Name="Dst_MAC_23_0" IsOutput="true" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="0" Channel="0" TimeStamp="0" />
+    <Sysvar Name="mac_47_24" IsOutput="false" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="mac_23_0" IsOutput="false" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+  </Sysvars>
+  <ModuleSpecificSettings NumAvalonInterfaces1="0" NumBurstInterfaces1="0" NumAvalonInterfaces2="0" NumBurstInterfaces2="0" AdcFrequencyHz="3200000" DacFrequencyHz="2000000" DacMode="0" AdcMode="0" />
+</Project>

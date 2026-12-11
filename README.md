@@ -19,6 +19,7 @@ The *CANoe demos* folder (table below) includes a CANoe demo and additional VHDL
 | Common Source Files | 1.0 | 2024-07-09 | [Project](/Projects/CommonSourceFiles/) | - |  |
 | Communication | 1.0 | 2025-09-30 | [Project](/Projects/Communication/) | [VT2710](/CANoeDemos/Communication/) | I<sup>2</sup>C, SPI, UART |
 | CRC Template | 1.0 | 2025-08-27 | [Project](/Projects/CRCTemplate/) | [VT2710](/CANoeDemos/CRCTemplate/) |  |
+| Ethernet | 1.4 | 2026-12-11 | [Project](/Projects/Ethernet/) | [VT5838 UDP](/CANoeDemos/Ethernet/UDP/), [VT5838 CMP](/CANoeDemos/Ethernet/CMP/), [VT5838 UDP_CMP](/CANoeDemos/Ethernet/UDP_CMP/) | UDP/IP stack, CMP (Capture Module Protocol) |
 | Full PWM | 1.0 | 2024-08-16 | - | [VT2848](/CANoeDemos/FullPWM/) | uses all 48 channels for PWM output & measurement |
 | FIFO | 1.0 | 2025-06-17 | [Project](/Projects/FIFO/) | [VT2816](/CANoeDemos/FIFO/) |  |
 | Incremental Encoder | 1.2 | 2025-10-23 | [Project](/Projects/IncrementalEncoder/) | [VT2848](/CANoeDemos/IncrementalEncoder/) |  |
@@ -31,6 +32,11 @@ The *CANoe demos* folder (table below) includes a CANoe demo and additional VHDL
 Bugs, glitches, notes and requests can be specified under [Issues](https://github.com/vectorgrp/vt-system-fpga-examples/issues).
 
 ## Changelog
+
+### Version 1.5.0 (2026-12-11)
+
+- added 'Ethernet' project (version 1.4): layered Ethernet / IP / UDP stack and CMP (Capture Module Protocol) block for the VT5838
+- added the demos 'UDP', 'CMP' and 'UDP_CMP' for the 'Ethernet' project
 
 ### Version 1.4.1 (2025-10-23)
 

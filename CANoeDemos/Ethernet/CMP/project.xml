@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project TargetModuleType="VT5838" Workflow="1" Toolchain="0" FPGAClockFrequency="0" FPGAVariant="0" ReadBlockUpdateTimeUs="1000" ReadBlockUpdateTimeMs="1" Comment="" Version="3" EnableIBC="false" EnableIBCPlus="false" IBCMaster="">
+  <Sysvars>
+    <Sysvar Name="cmp_tx_ena" IsOutput="true" Bits="1" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_tx_cy_us" IsOutput="true" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="1000" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_tx_len" IsOutput="true" Bits="16" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="16" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_echo_ena" IsOutput="true" Bits="1" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_wait_dsr" IsOutput="true" Bits="1" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="1" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_accu_ena" IsOutput="true" Bits="1" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="1" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_accu_to_us" IsOutput="true" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="1000" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_clear" IsOutput="true" Bits="1" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_dsr" IsOutput="false" Bits="1" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_tx_count" IsOutput="false" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_rx_count" IsOutput="false" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_rx_first" IsOutput="false" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_tx_dropped" IsOutput="false" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_tx_oversize" IsOutput="false" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_rx_dropped" IsOutput="false" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="cmp_rx_frame_err" IsOutput="false" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="mac_47_24" IsOutput="false" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+    <Sysvar Name="mac_23_0" IsOutput="false" Bits="32" Datatype="0" Factor="" Offset="" Min="" Max="" DefaultValue="" Channel="0" TimeStamp="0" />
+  </Sysvars>
+  <ModuleSpecificSettings NumAvalonInterfaces1="0" NumBurstInterfaces1="0" NumAvalonInterfaces2="0" NumBurstInterfaces2="0" AdcFrequencyHz="3200000" DacFrequencyHz="2000000" DacMode="0" AdcMode="0" />
+</Project>

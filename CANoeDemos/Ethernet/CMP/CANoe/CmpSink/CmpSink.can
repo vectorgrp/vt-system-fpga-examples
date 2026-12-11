@@ -1,0 +1,107 @@
+/*@!Encoding:65001*/
+// Copyright (c) 2026 Vector Informatik GmbH
+
+// Permission is hereby granted, free of charge, to any person obtaining
+// a copy of this software and associated documentation files (the
+// "Software"), to deal in the Software without restriction, including
+// without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to
+// permit persons to whom the Software is furnished to do so, subject to
+// the following conditions:
+
+// The above copyright notice and this permission notice shall be
+// included in all copies or substantial portions of the Software.
+
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+// MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+// NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+// LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+// OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+// WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+// CmpSink.can
+// CMP data sink for the VT5838 (FPGA project Ethernet.CMP); the node runs in CANoe 22 and uses the
+// distributed objects of CmpSink.vcdl. The CMP frames (EtherType 0x99FE, ASAM CMP 1.1, no IP) are
+// received and sent by the CMP Tunnel Protocol Decoder (CmpSink.tpdconf.yaml) over the Infrastructure
+// Access Point (VN5601); this node does not see the Ethernet frames.
+//   - The Data Sink Ready control message is sent by the decoder (enable-data-sink-ready-transmission).
+//     The module sends records only while it receives it (VTS::VT5838_1::cmp_wait_dsr = 1).
+//   - Each Captured Data Message (record) of the module (VendorId 0x002D, VendorPayloadType 1) updates
+//     CmpSinkData::EthRaw.FromFpga; the node counts records and payload bytes and shows the length,
+//     the record counter and the first payload bytes of the last record. The CMP frame header is
+//     decoded by CANoe (see the Trace window for the frames).
+//   - CmpSink::TxRecord (each change) writes one record of 16 payload bytes to
+//     CmpSinkData::EthRaw.ToFpga; the decoder sends it as one Transmit Data Message to the module.
+//     With VTS::VT5838_1::cmp_echo_ena = 1 the module sends the record back (check RxRecords).
+//   - The CMP binding needs a fixed binary layout: the payload is 16 bytes (CmpSink.vcdl); set the
+//     FPGA sysvar cmp_tx_len = 16.
+
+variables
+{
+  const int   cRecLen = 16;           // payload bytes of a record (CmpSink.vcdl)
+
+  long  gRxRecords = 0;
+  long  gRxBytes = 0;
+  long  gTxCount = 0;
+}
+
+on start
+{
+  ClearCounters();
+  write("CmpSink: data sink uses CmpSinkData::EthRaw (CMP decoder CmpSink)");
+}
+
+void ClearCounters()
+{
+  gRxRecords = 0;
+  gRxBytes = 0;
+  gTxCount = 0;
+  @sysvar::CmpSink::RxRecords = 0;
+  @sysvar::CmpSink::RxBytes = 0;
+  @sysvar::CmpSink::TxCount = 0;
+}
+
+on sysvar sysvar::CmpSink::Clear
+{
+  ClearCounters();
+}
+
+// One Captured Data Message of the module (vendor payload without VendorId/VendorPayloadType)
+on value_update CmpSinkData::EthRaw.FromFpga
+{
+  long i;
+  dword counter;
+  char hexTxt[64];
+  char one[8];
+
+  counter = 0;
+  hexTxt[0] = 0;
+  for (i = 0; i < cRecLen; i++)
+  {
+    snprintf(one, elcount(one), "%02X ", $CmpSinkData::EthRaw.FromFpga[i]);
+    strncat(hexTxt, one, elcount(hexTxt));
+  }
+  for (i = 3; i >= 0; i--)
+    counter = (counter << 8) | $CmpSinkData::EthRaw.FromFpga[i];
+
+  gRxRecords++;
+  gRxBytes += cRecLen;
+  @sysvar::CmpSink::LastLength = cRecLen;
+  @sysvar::CmpSink::LastCounter = counter;
+  sysSetVariableString(sysvar::CmpSink::LastHex, hexTxt);
+  @sysvar::CmpSink::RxRecords = gRxRecords;
+  @sysvar::CmpSink::RxBytes = gRxBytes;
+}
+
+// Transmit Data Message: payload = 16 bytes (byte n = n)
+on sysvar sysvar::CmpSink::TxRecord
+{
+  long i;
+
+  for (i = 0; i < cRecLen; i++)
+    $CmpSinkData::EthRaw.ToFpga[i] = i;
+
+  gTxCount++;
+  @sysvar::CmpSink::TxCount = gTxCount;
+}

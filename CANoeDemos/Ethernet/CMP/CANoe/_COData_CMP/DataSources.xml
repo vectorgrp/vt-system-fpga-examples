@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DataSourceDescription xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+  <DataSources>
+    <DataSource xmlns="" i:type="FileDataSource">
+      <Files>
+        <File>
+          <FileType>evCDL</FileType>
+          <LastModifiedTime>2026-12-07T14:23:13.3690147+01:00</LastModifiedTime>
+          <Path>CmpSink\CmpSink.vcdl</Path>
+          <ReferenceHashValue>Y39PaHM2r17h7ORw8/CDbCBTnzv3EldRGKWTCr3gTgQ=</ReferenceHashValue>
+        </File>
+      </Files>
+      <ID>2</ID>
+      <ImportParameters>{
+  "$id": "1",
+  "ImportParametersMap": {
+    "$id": "2",
+    "vCDL": {
+      "$id": "3",
+      "InjectedModuleNames": null,
+      "IncludeFiles": [
+        "D:\\GitHub\\user-fpga-examples\\CANoeDemos\\Ethernet\\CMP\\CANoe\\CmpSink\\CmpSink.vcdl"
+      ],
+      "FileType": 3,
+      "Version": 0,
+      "Networks": [],
+      "FileInfos": [
+        {
+          "$id": "4",
+          "Type": 3,
+          "Path": "D:\\GitHub\\user-fpga-examples\\CANoeDemos\\Ethernet\\CMP\\CANoe\\CmpSink\\CmpSink.vcdl",
+          "Name": "CmpSink.vcdl",
+          "Version": "2.1"
+        }
+      ],
+      "DummyServiceFEPPrefix": "CANoe",
+      "DummyParticipantPrefix": "CANoe",
+      "SystemNamespace": "System",
+      "UserObjectsNamespace": "UserObjects",
+      "NameSpaceDataTypesCOM": "DataTypes",
+      "NameSpaceDataObjectsCOM": "CommunicationObjects",
+      "NameSpaceParticipants": "Participants",
+      "NameSpaceTimings": "Timings",
+      "NameSpaceBindings": "BindingInfo",
+      "NameSpaceEncodings": "Encodings",
+      "CreateDummyParticipants": true,
+      "CreateDummyServiceFEPs": true,
+      "OEMType": 0
+    }
+  }
+}</ImportParameters>
+      <ImportStatus>eImported</ImportStatus>
+      <Name></Name>
+      <ReferencedFiles>
+        <File>
+          <LastModifiedTime>2026-12-07T14:23:13.3690147+01:00</LastModifiedTime>
+          <Path>CmpSink\CmpSink.vcdl</Path>
+          <ReferenceHashValue>Y39PaHM2r17h7ORw8/CDbCBTnzv3EldRGKWTCr3gTgQ=</ReferenceHashValue>
+        </File>
+      </ReferencedFiles>
+    </DataSource>
+  </DataSources>
+  <FormatVersion>
+    <Major>16</Major>
+    <Minor>0</Minor>
+    <Running>4</Running>
+  </FormatVersion>
+</DataSourceDescription>

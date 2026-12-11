@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<systemvariables version="4">
+  <namespace name="" comment="" interface="">
+    <namespace name="UdpPc" comment="UDP to the VT5838 (target IP from VTS::VT5838_1::IP_Adr_1..4, port 4660; send target of the VT5838 via DstIp/DstMac)" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="LocalIp" comment="Local IP of the network adapter towards the VT5838 (empty = all)" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="192.168.61.1" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="TxValue" comment="Each write sends the value (0..255) as 1 byte via UDP to the VT5838" bitcount="8" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="RxValue" comment="First payload byte of the UDP packet last received from the VT5838" bitcount="8" isSigned="false" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="RxLength" comment="Number of payload bytes of the UDP packet last received from the VT5838" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="TxCount" comment="Number of UDP packets sent by the PC" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="RxCount" comment="Number of UDP packets received by the PC" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="RxHex" comment="Payload of the UDP packet last received by the PC (hex)" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="RxSrc" comment="Sender of the last received UDP packet (IP:port)" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="PingStart" comment="Each change starts a ping from the PC to the VT5838 (also at measurement start)" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="PingResult" comment="Result of the ping" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="FpgaIp" comment="IP address of the VT5838 (from IP_Adr_1..4)" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="FpgaMac" comment="MAC address of the VT5838 (from mac_47_24 / mac_23_0)" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="TestLen" comment="Number of bytes of the test patterns (1..200)" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="16" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="TxTestStart" comment="Setting to 1 starts the Tx test (resetting to 0 does nothing): Sysvars -> Tx buffer -> UDP -> PC" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="TxTestSent" comment="Bytes written into the Tx buffer during the Tx test (hex)" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="TxTestRecv" comment="Bytes received via UDP during the Tx test (hex)" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="TxTestResult" comment="Result of the Tx test" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="RxTestStart" comment="Setting to 1 starts the Rx test (resetting to 0 does nothing): PC -> UDP -> Rx buffer -> sysvars" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="RxTestSent" comment="Bytes sent via UDP during the Rx test (hex)" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="RxTestRecv" comment="Bytes read from udp_rx during the Rx test (hex)" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="RxTestResult" comment="Result of the Rx test" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="EchoEnable" comment="1 = automatically copy received bytes from the Rx buffer into the Tx buffer and send them back" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="DstIp" comment="Send target of the VT5838 (IP as a.b.c.d; 0.0.0.0 = automatic: sender of the last UDP packet); written to VTS::VT5838_1::Dst_IP_Adr_1..4" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="0.0.0.0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="DstMac" comment="Target MAC of the VT5838 (aa-bb-cc-dd-ee-ff; empty or 00-00-00-00-00-00 = unknown: learned from ARP/IP packets of the target IP, otherwise broadcast); written to VTS::VT5838_1::Dst_MAC_47_24 / Dst_MAC_23_0" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="00-00-00-00-00-00" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="DstState" comment="State of the send target (automatic, fixed target, or error on invalid input)" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+    </namespace>
+  </namespace>
+</systemvariables>

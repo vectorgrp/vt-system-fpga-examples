@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<systemvariables version="4">
+  <namespace name="" comment="" interface="">
+    <namespace name="UdpCmp" comment="CMP data sink on the PC for the VT5838 (CMP messages in UDP datagrams, target IP from VTS::VT5838_1::IP_Adr_1..4, port 4660)" interface="">
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="LocalIp" comment="Local IP of the network adapter towards the VT5838 (empty = all)" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="192.168.100.1" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="DsrEnable" comment="1 = send Data Sink Ready every second (the module sends records only while it receives it)" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="1" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="DsrCount" comment="Number of Data Sink Ready messages sent" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="Clear" comment="Each change clears the counters" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="RxDatagrams" comment="Number of UDP datagrams received from the module" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="RxRecords" comment="Number of Captured Data Messages (records) received" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="RxBytes" comment="Sum of the vendor payload bytes of all received records" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="LastLength" comment="Vendor payload length in bytes of the last received record" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="LastCounter" comment="First payload DWORD (little endian record counter) of the last received record" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="LastHex" comment="First 16 payload bytes of the last received record (hex)" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="TxRecord" comment="Each change sends one Transmit Data Message with TxLength payload bytes (byte n = n) to the module" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="TxLength" comment="Vendor payload bytes of the Transmit Data Message (1..1436)" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="16" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="TxCount" comment="Number of Transmit Data Messages sent" bitcount="32" isSigned="true" encoding="65001" type="int" startValue="0" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="FpgaIp" comment="IP address of the VT5838 (from IP_Adr_1..4)" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+      <variable anlyzLocal="2" readOnly="false" valueSequence="false" unit="" name="FpgaMac" comment="MAC address of the VT5838 (from mac_47_24 / mac_23_0)" bitcount="8" isSigned="true" encoding="65001" type="string" startValue="" />
+    </namespace>
+  </namespace>
+</systemvariables>

@@ -10,6 +10,18 @@ Here are the different IP blocks that can be used for user FPGA projects. There 
 
 In this folder are files which are used by multiple projects, e.g. common packages.
 
+## Communication
+
+This project contains VHDL code for different protocols like SPI, $I^2C$ and UART.
+
+## CRC Template
+
+This project contains code for a CRC template which can be used e.g. for different protocols.
+
+## Ethernet
+
+This project contains VHDL code for a layered Ethernet stack (MAC, ARP / IPv4 / ICMP echo, UDP, packet buffers) and a CMP (Capture Module Protocol) block for raw Ethernet frames for the VT5838.
+
 ## FIFO
 
 This project contains VHDL code for a FIFO.
@@ -29,3 +41,8 @@ This project is a phase accumultor. It can be used to output frequency dependent
 ## RAM Two Port
 
 This project shows how to implement a RAM in the user FPGA with two parallel write and read port. The size of the RAM, the size of the data and the initialization file (.mif format) can be set as parameters (via generics in the entity).
+
+## Measurement
+
+This project contains VHDL blocks that are used for measurement purposes of digital and analog input signals.
+

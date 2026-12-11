@@ -1,0 +1,39 @@
+version: 1.4.0
+tunnel-protocol-decoders:
+- decoder-type: cmp
+  name: CmpSink
+  active: true
+  report-unknown-devices-and-interfaces: true
+  evaluate-in-sync-flag: false
+  devices:
+  - name: VT5838_CMP
+    active: true
+    # CMP DeviceId of the FPGA (g_device_id of eth_cmp = 0x5838)
+    device-id: 22584
+    # the FPGA sends only while it receives Data Sink Ready messages (cmp_wait_dsr = 1)
+    enable-data-sink-ready-transmission: true
+    data-sink-id: 0
+    enable-data-message-transmission: true
+    # Transmit Data Messages and Data Sink Ready go to the FPGA (g_my_mac of eth_cmp_top)
+    transmit-stream-type: mac
+    transmit-destination-address: 02:56:58:38:00:01
+    transmit-source-port: 0
+    transmit-destination-port: 0
+    transmit-use-operating-system-socket: false
+    streams:
+    - name: VT5838_CMP_Stream
+      active: true
+      # g_stream_id of eth_cmp = 1
+      stream-id: 1
+      stream-type: mac
+      # the FPGA sends to the broadcast address (g_dst_mac of eth_cmp_top)
+      destination-address: FF:FF:FF:FF:FF:FF
+      destination-port: 0
+      use-operating-system-socket: false
+      interfaces:
+      - interface-type: vendordefined
+        # name of the interface in CmpSink.vcdl (CMP::Interface)
+        name: CmpSinkRaw
+        active: true
+        # InterfaceId of the records (c_iface_id of eth_cmp_top)
+        interface-id: 1

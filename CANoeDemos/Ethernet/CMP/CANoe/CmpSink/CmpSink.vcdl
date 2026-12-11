@@ -1,0 +1,32 @@
+version 2.1;
+import module "CMP";
+
+// CmpSink.vcdl
+// ASAM CMP Vendor Data Messages between CANoe 22 and the VT5838 User FPGA (project Ethernet.CMP).
+// The data of each member = payload after VendorId/VendorPayloadType (CMP Vendor Data Message,
+// VendorId 0x002D = 45, VendorPayloadType 1).
+// The CMP binding needs a fixed binary layout, so the payload length is fixed here: 16 bytes
+// = default of the VTS sysvar cmp_tx_len of the FPGA. Records with another length are not decoded
+// (set cmp_tx_len = 16, and send 16 bytes from CANoe).
+// One vendor defined interface of the Tunnel Protocol Decoder (CmpSink.tpdconf.yaml):
+//   CmpSinkRaw : CMP device 0x5838, raw Ethernet (EtherType 0x99FE), interface id 1
+
+// The namespace must differ from the system variable namespace CmpSink (CmpSink.vsysvar)
+namespace CmpSinkData
+{
+  // generator record: bytes 0..3 = record counter, byte n = n mod 256
+  [FixLayout]
+  typedef CmpRecord = array<uint8, 16>;
+
+  interface IRaw
+  {
+    // FPGA -> CANoe: Captured Data Messages (generator, echo)
+    [Binding="CMP", CMP::Interface="CmpSinkRaw", CMP::VendorId=45, CMP::VendorPayloadType=1]
+    consumed data CmpRecord FromFpga;
+    // CANoe -> FPGA: Transmit Data Messages (sink counter cmp_rx_count, echo with cmp_echo_ena = 1)
+    [Binding="CMP", CMP::Interface="CmpSinkRaw", CMP::VendorId=45, CMP::VendorPayloadType=1]
+    provided data CmpRecord ToFpga;
+  }
+
+  IRaw EthRaw;
+}

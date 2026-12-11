@@ -1,0 +1,350 @@
+/*@!Encoding:65001*/
+// Copyright (c) 2026 Vector Informatik GmbH
+
+// Permission is hereby granted, free of charge, to any person obtaining
+// a copy of this software and associated documentation files (the
+// "Software"), to deal in the Software without restriction, including
+// without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to
+// permit persons to whom the Software is furnished to do so, subject to
+// the following conditions:
+
+// The above copyright notice and this permission notice shall be
+// included in all copies or substantial portions of the Software.
+
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+// MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+// NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+// LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+// OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+// WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+// UdpCmp.can
+// CMP data sink for the VT5838 (FPGA project Ethernet.UDP_CMP). The CMP messages (ASAM CMP 1.1, one
+// message per UDP datagram, port 4660) are received and sent over a plain CAPL UDP socket, so the node
+// works in CANoe 21 and 22 without Infrastructure Access Point, decoder or vCDL.
+//   UdpCmp::LocalIp : local IP of the network adapter towards the VT5838 (empty = all, default 192.168.100.1)
+//   - Data Sink Ready: a control message (message type 0x02, control payload type 0x01) is sent to the
+//     VT5838 at the start and then every second. The VT5838 sends records only while it receives it
+//     (VTS::VT5838_1::cmp_wait_dsr = 1). The sender of the datagram is also the destination of all
+//     CMP messages of the VT5838, so the node has to be the first one that sends to the module.
+//   - Each Captured Data Message (record) of the module with VendorId 0x002D is counted; the payload
+//     length, the record counter (first 4 payload bytes, little endian) and the first payload bytes of the
+//     last record are shown. Several records can be in one datagram (accumulation).
+//   - UdpCmp::TxRecord (each change) sends one Transmit Data Message with a vendor payload of
+//     UdpCmp::TxLength bytes (byte n = n) to the module. With VTS::VT5838_1::cmp_echo_ena = 1 the module
+//     sends the record back (check RxRecords).
+//   - All CMP header fields are big endian.
+
+variables
+{
+  const dword cPort = 4660;
+  const int   cMaxLen = 1472;            // largest CMP message (one UDP datagram)
+  const int   cCmpHdrLen = 8;
+  const int   cCapHdrLen = 16;           // Captured Data Message header
+  const int   cTxHdrLen = 24;            // Transmit Data Message header
+  const word  cVendorId = 0x002D;
+  const word  cVendorType = 0x0001;
+
+  dword gSocket = 0xFFFFFFFF;
+  dword gFpgaAddr;
+  char  gFpgaIp[16];
+  byte  gRxBuffer[1500];
+  byte  gTxBuffer[1500];
+  char  gErrorText[200];
+
+  long  gRxRecords = 0;
+  long  gRxBytes = 0;
+  long  gRxDatagrams = 0;
+  long  gTxCount = 0;
+  long  gDsrCount = 0;
+  word  gSeq = 0;
+
+  msTimer tDsr;
+  msTimer tInit;
+}
+
+void SetS(char name[], char text[])
+{
+  sysSetVariableString("UdpCmp", name, text);
+}
+
+// Build the target IP from the IP sysvars of the VT5838 (the 8-bit sysvars are signed)
+void UpdateFpgaAddr()
+{
+  snprintf(gFpgaIp, elcount(gFpgaIp), "%d.%d.%d.%d",
+           @sysvar::VTS::VT5838_1::IP_Adr_1 & 0xFF, @sysvar::VTS::VT5838_1::IP_Adr_2 & 0xFF,
+           @sysvar::VTS::VT5838_1::IP_Adr_3 & 0xFF, @sysvar::VTS::VT5838_1::IP_Adr_4 & 0xFF);
+  gFpgaAddr = IpGetAddressAsNumber(gFpgaIp);
+  SetS("FpgaIp", gFpgaIp);
+}
+
+on sysvar sysvar::VTS::VT5838_1::IP_Adr_1 { UpdateFpgaAddr(); }
+on sysvar sysvar::VTS::VT5838_1::IP_Adr_2 { UpdateFpgaAddr(); }
+on sysvar sysvar::VTS::VT5838_1::IP_Adr_3 { UpdateFpgaAddr(); }
+on sysvar sysvar::VTS::VT5838_1::IP_Adr_4 { UpdateFpgaAddr(); }
+
+// Show the MAC of the VT5838 (24 bits each in mac_47_24 and mac_23_0)
+void UpdateMac()
+{
+  char txt[24];
+  long hi;
+  long lo;
+
+  hi = @sysvar::VTS::VT5838_1::mac_47_24;
+  lo = @sysvar::VTS::VT5838_1::mac_23_0;
+  snprintf(txt, elcount(txt), "%02X-%02X-%02X-%02X-%02X-%02X",
+           (hi >> 16) & 0xFF, (hi >> 8) & 0xFF, hi & 0xFF,
+           (lo >> 16) & 0xFF, (lo >> 8) & 0xFF, lo & 0xFF);
+  SetS("FpgaMac", txt);
+}
+
+on sysvar_update sysvar::VTS::VT5838_1::mac_47_24 { UpdateMac(); }
+on sysvar_update sysvar::VTS::VT5838_1::mac_23_0 { UpdateMac(); }
+
+// Set an IP byte (the 8-bit sysvars are signed)
+void SetIpByte(int index, int value)
+{
+  int v;
+
+  v = value;
+  if (v > 127)
+    v = v - 256;
+  switch (index)
+  {
+    case 1: @sysvar::VTS::VT5838_1::IP_Adr_1 = v; break;
+    case 2: @sysvar::VTS::VT5838_1::IP_Adr_2 = v; break;
+    case 3: @sysvar::VTS::VT5838_1::IP_Adr_3 = v; break;
+    case 4: @sysvar::VTS::VT5838_1::IP_Adr_4 = v; break;
+  }
+}
+
+void SetFpgaIp()
+{
+  SetIpByte(1, 192);
+  SetIpByte(2, 168);
+  SetIpByte(3, 100);
+  SetIpByte(4, 38);
+  UpdateFpgaAddr();
+}
+
+void ClearCounters()
+{
+  gRxRecords = 0;
+  gRxBytes = 0;
+  gRxDatagrams = 0;
+  gTxCount = 0;
+  gDsrCount = 0;
+  @sysvar::UdpCmp::RxRecords = 0;
+  @sysvar::UdpCmp::RxBytes = 0;
+  @sysvar::UdpCmp::RxDatagrams = 0;
+  @sysvar::UdpCmp::TxCount = 0;
+  @sysvar::UdpCmp::DsrCount = 0;
+}
+
+on sysvar sysvar::UdpCmp::Clear
+{
+  ClearCounters();
+}
+
+// Write the 8-byte CMP header (version 1, device id 0, stream id 0) into gTxBuffer
+void PutCmpHeader(byte messageType)
+{
+  gTxBuffer[0] = 1;               // CMP version
+  gTxBuffer[1] = 0;               // reserved
+  gTxBuffer[2] = 0;               // device id (high)
+  gTxBuffer[3] = 0;               // device id (low)
+  gTxBuffer[4] = messageType;
+  gTxBuffer[5] = 0;               // stream id
+  gTxBuffer[6] = (gSeq >> 8) & 0xFF;
+  gTxBuffer[7] = gSeq & 0xFF;
+  gSeq++;
+}
+
+// Datagram to the VT5838
+long SendToFpga(byte buf[], dword len)
+{
+  long result;
+
+  if (gSocket == 0xFFFFFFFF)
+    return -1;
+  result = UdpSendTo(gSocket, gFpgaAddr, cPort, buf, len);
+  if (result != 0 && IpGetLastSocketError(gSocket) != 997)
+  {
+    IpGetLastSocketErrorAsString(gSocket, gErrorText, elcount(gErrorText));
+    write("UdpCmp: UdpSendTo failed: %s (%d)", gErrorText, IpGetLastSocketError(gSocket));
+    return result;
+  }
+  return 0;
+}
+
+// Data Sink Ready control message: CMP header + control message header (24 bytes) with control
+// payload type 0x01 (DSR_CTRL_MSG) in byte 13 of the control message header
+void SendDsr()
+{
+  int i;
+
+  if (@sysvar::UdpCmp::DsrEnable == 0)
+    return;
+  PutCmpHeader(0x02);
+  for (i = cCmpHdrLen; i < cCmpHdrLen + 24; i++)
+    gTxBuffer[i] = 0;
+  gTxBuffer[cCmpHdrLen + 13] = 0x01;
+  if (SendToFpga(gTxBuffer, cCmpHdrLen + 24) == 0)
+  {
+    gDsrCount++;
+    @sysvar::UdpCmp::DsrCount = gDsrCount;
+  }
+}
+
+on timer tDsr
+{
+  SendDsr();
+  setTimer(tDsr, 1000);
+}
+
+// Transmit Data Message: header of 24 bytes (time stamp 0, interface id 1, payload type 0xFF,
+// length = vendor header 4 + payload), vendor id, vendor payload type and payload (byte n = n)
+on sysvar sysvar::UdpCmp::TxRecord
+{
+  int i;
+  int len;
+  int total;
+
+  len = @sysvar::UdpCmp::TxLength;
+  if (len < 1)
+    len = 1;
+  if (len > cMaxLen - cCmpHdrLen - cTxHdrLen - 4)
+    len = cMaxLen - cCmpHdrLen - cTxHdrLen - 4;
+  PutCmpHeader(0x04);
+  for (i = cCmpHdrLen; i < cCmpHdrLen + cTxHdrLen; i++)
+    gTxBuffer[i] = 0;
+  gTxBuffer[cCmpHdrLen + 15] = 1;                          // interface id (low byte)
+  gTxBuffer[cCmpHdrLen + 20] = 0;                          // flags
+  gTxBuffer[cCmpHdrLen + 21] = 0xFF;                       // payload type VENDOR_DATA_MSG
+  gTxBuffer[cCmpHdrLen + 22] = ((len + 4) >> 8) & 0xFF;    // length (high)
+  gTxBuffer[cCmpHdrLen + 23] = (len + 4) & 0xFF;           // length (low)
+  gTxBuffer[cCmpHdrLen + cTxHdrLen]     = (cVendorId >> 8) & 0xFF;
+  gTxBuffer[cCmpHdrLen + cTxHdrLen + 1] = cVendorId & 0xFF;
+  gTxBuffer[cCmpHdrLen + cTxHdrLen + 2] = (cVendorType >> 8) & 0xFF;
+  gTxBuffer[cCmpHdrLen + cTxHdrLen + 3] = cVendorType & 0xFF;
+  for (i = 0; i < len; i++)
+    gTxBuffer[cCmpHdrLen + cTxHdrLen + 4 + i] = i & 0xFF;
+  total = cCmpHdrLen + cTxHdrLen + 4 + len;
+  if (SendToFpga(gTxBuffer, total) == 0)
+  {
+    gTxCount++;
+    @sysvar::UdpCmp::TxCount = gTxCount;
+  }
+}
+
+// Evaluate one received datagram: CMP header, then Captured Data Messages one after another
+void ParseCmp(byte buf[], dword size)
+{
+  dword pos;
+  dword plen;
+  dword i;
+  dword shown;
+  dword counter;
+  char  hexTxt[64];
+  char  one[8];
+
+  if (size < cCmpHdrLen || buf[0] != 1 || buf[4] != 0x01)
+    return;
+  pos = cCmpHdrLen;
+  while (pos + cCapHdrLen <= size)
+  {
+    if (buf[pos + 13] == 0)                       // payload type 0: padding
+      break;
+    plen = (buf[pos + 14] << 8) | buf[pos + 15];  // vendor header + payload
+    if (pos + cCapHdrLen + plen > size)
+      break;
+    if (buf[pos + 13] == 0xFF && plen >= 4
+        && ((buf[pos + 16] << 8) | buf[pos + 17]) == cVendorId)
+    {
+      plen = plen - 4;                            // vendor payload only
+      counter = 0;
+      for (i = 0; i < 4 && i < plen; i++)
+        counter = counter | (buf[pos + 20 + i] << (8 * i));
+      hexTxt[0] = 0;
+      shown = plen;
+      if (shown > 16)
+        shown = 16;
+      for (i = 0; i < shown; i++)
+      {
+        snprintf(one, elcount(one), "%02X ", buf[pos + 20 + i]);
+        strncat(hexTxt, one, elcount(hexTxt));
+      }
+      gRxRecords++;
+      gRxBytes += plen;
+      @sysvar::UdpCmp::LastLength = plen;
+      @sysvar::UdpCmp::LastCounter = counter;
+      SetS("LastHex", hexTxt);
+      @sysvar::UdpCmp::RxRecords = gRxRecords;
+      @sysvar::UdpCmp::RxBytes = gRxBytes;
+      plen = plen + 4;
+    }
+    pos = pos + cCapHdrLen + plen;
+  }
+}
+
+OnUdpReceiveFrom(dword socket, long result, dword address, dword port, byte buffer[], dword size)
+{
+  if (result == 0)
+  {
+    gRxDatagrams++;
+    @sysvar::UdpCmp::RxDatagrams = gRxDatagrams;
+    ParseCmp(buffer, size);
+  }
+  else
+  {
+    IpGetLastSocketErrorAsString(socket, gErrorText, elcount(gErrorText));
+    write("UdpCmp: receive failed: %s (%d)", gErrorText, IpGetLastSocketError(socket));
+  }
+
+  // request next datagram
+  if (gSocket != 0xFFFFFFFF)
+    UdpReceiveFrom(gSocket, gRxBuffer, elcount(gRxBuffer));
+}
+
+//-----------------------------------------------------------------------------------------------
+on start
+{
+  char  localIp[16];
+  dword localAddr;
+
+  ClearCounters();
+  SetFpgaIp();
+  setTimer(tInit, 1000);   // set the IP once more after the VT sysvars have started up
+  sysGetVariableString(sysvar::UdpCmp::LocalIp, localIp, elcount(localIp));
+  localAddr = 0;
+  if (strlen(localIp) > 0)
+    localAddr = IpGetAddressAsNumber(localIp);
+  gSocket = UdpOpen(localAddr, cPort);
+  if (gSocket == 0xFFFFFFFF)
+  {
+    write("UdpCmp: UdpOpen on %s:%d failed (error %d)", localIp, cPort, IpGetLastError());
+    return;
+  }
+  write("UdpCmp: socket open on %s:%d, CMP data sink for %s:%d", localIp, cPort, gFpgaIp, cPort);
+  UdpReceiveFrom(gSocket, gRxBuffer, elcount(gRxBuffer));
+  SendDsr();
+  setTimer(tDsr, 1000);
+}
+
+on timer tInit
+{
+  SetFpgaIp();
+  UpdateMac();
+  SendDsr();
+}
+
+on stopMeasurement
+{
+  if (gSocket != 0xFFFFFFFF)
+  {
+    UdpClose(gSocket);
+    gSocket = 0xFFFFFFFF;
+  }
+}

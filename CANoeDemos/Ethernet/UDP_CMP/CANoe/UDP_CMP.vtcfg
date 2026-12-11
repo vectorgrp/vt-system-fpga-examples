@@ -1,0 +1,67 @@
+version: 20.0.0
+modules:
+  - type: 5838
+    interface: 1
+    vdid: 0f9addee0ea48d7648b0ee6bd4b5ad0800000000
+    module-channel:
+      name: VT5838_1
+      active-values:
+        - name: cmp_rx_dropped
+          cycle-time: 100ms
+        - name: cmp_tx_dropped
+          cycle-time: 100ms
+        - name: cmp_dsr
+          cycle-time: 100ms
+        - name: cmp_rx_count
+          cycle-time: 100ms
+        - name: cmp_rx_first
+          cycle-time: 100ms
+        - name: cmp_rx_frame_err
+          cycle-time: 100ms
+        - name: cmp_tx_count
+          cycle-time: 100ms
+        - name: cmp_tx_oversize
+          cycle-time: 100ms
+        - name: mac_23_0
+          cycle-time: 100ms
+        - name: mac_47_24
+          cycle-time: 100ms
+    channels:
+      - name: VT5838_1_AIn_Ch1
+      - name: VT5838_1_AIn_Ch2
+      - name: VT5838_1_AIn_Ch3
+      - name: VT5838_1_AIn_Ch4
+      - name: VT5838_1_AIn_Ch5
+      - name: VT5838_1_AIn_Ch6
+      - name: VT5838_1_AIn_Ch7
+      - name: VT5838_1_AIn_Ch8
+      - name: VT5838_1_AOut_Ch1
+      - name: VT5838_1_AOut_Ch2
+      - name: VT5838_1_AOut_Ch3
+      - name: VT5838_1_AOut_Ch4
+      - name: VT5838_1_AOut_Ch5
+      - name: VT5838_1_AOut_Ch6
+      - name: VT5838_1_AOut_Ch7
+      - name: VT5838_1_AOut_Ch8
+      - name: VT5838_1_AOut_Ch9
+      - name: VT5838_1_AOut_Ch10
+      - name: VT5838_1_AOut_Ch11
+      - name: VT5838_1_AOut_Ch12
+      - name: VT5838_1_AOut_Ch13
+      - name: VT5838_1_AOut_Ch14
+      - name: VT5838_1_DIO_Ch1
+      - name: VT5838_1_DIO_Ch2
+      - name: VT5838_1_DIO_Ch3
+      - name: VT5838_1_DIO_Ch4
+      - name: VT5838_1_DIO_Ch5
+      - name: VT5838_1_DIO_Ch6
+      - name: VT5838_1_DIO_Ch7
+      - name: VT5838_1_DIO_Ch8
+      - name: VT5838_1_DIO_Ch9
+      - name: VT5838_1_DIO_Ch10
+      - name: VT5838_1_DIO_Ch11
+      - name: VT5838_1_DIO_Ch12
+      - name: VT5838_1_DIO_Ch13
+      - name: VT5838_1_DIO_Ch14
+      - name: VT5838_1_DIO_Ch15
+      - name: VT5838_1_DIO_Ch16
