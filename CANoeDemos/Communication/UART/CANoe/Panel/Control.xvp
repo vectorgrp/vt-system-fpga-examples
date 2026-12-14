@@ -34,7 +34,7 @@ Receiver:
         <Property Name="Size">220, 689</Property>
         <Property Name="Location">5, 19</Property>
         <Property Name="TransparentColor">255, 255, 255, 255</Property>
-        <Property Name="ImageFile">Connection.png</Property>
+        <Property Name="ImageFile">Pictures\Connection.png</Property>
       </Object>
       <Property Name="Name">Xb6ade7aee855ee4ef0e95fbe8f77c7a1413e</Property>
       <Property Name="Size">230, 714</Property>

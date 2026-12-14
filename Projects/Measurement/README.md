@@ -11,7 +11,7 @@
 
 ## Overview
 
-This project is contains VHDL blocks used for measurement purposes.
+This project contains VHDL blocks used for measurement purposes.
 
 ## Measurement Blocks
 
@@ -49,7 +49,7 @@ This project is contains VHDL blocks used for measurement purposes.
 
 - Rolling Avg:
 
-<p align="center"><img src="files/Rolling.png" alt="Block" height=/></p>
+<p align="center"><img src="files/Rolling.png" alt="Rolling" height=/></p>
 
 ## Analog: Min & Max
 

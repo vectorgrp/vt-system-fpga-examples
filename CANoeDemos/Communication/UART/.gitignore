@@ -22,12 +22,12 @@
 *.vtesettings
 *.xpa
 
-questa/work/_vmake
-questa/work/@_opt
-questa/work/@_opt1
-questa/work/@_opt2
-questa/work/_opt1
-questa/work/_opt2
+dev/questa/work/_vmake
+dev/questa/work/@_opt
+dev/questa/work/@_opt1
+dev/questa/work/@_opt2
+dev/questa/work/_opt1
+dev/questa/work/_opt2
 
 quartus/SYN/db
 quartus/SYN/incremental_db/
